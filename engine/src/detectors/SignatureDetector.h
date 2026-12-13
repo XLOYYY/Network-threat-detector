@@ -2,7 +2,7 @@
 
 #include <string>
 #include <vector>
-
+#include <string_view>
 #include "Threat.h"
 #include "httpEvent.h"
 
@@ -12,7 +12,22 @@ public:
 
     std::vector<Threat> detect(const httpRequestEvent& event);
 
+    std::vector<Threat> detect(const httpRequestEvent& event) {
+
+    }
+
+
+
+
 private:
+
+    bool containsPattern(
+        std::string_view text,
+        std::string_view pattern
+
+    ) const;
+
+
     struct Signature {
         std::string pattern;
         std::string type;
