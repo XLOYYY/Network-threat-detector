@@ -5,6 +5,7 @@
 #include <string_view>
 #include "Threat.h"
 #include "httpEvent.h"
+#include "RabinKarp.h"
 
 class SignatureDetector {
 public:
@@ -12,21 +13,13 @@ public:
 
     std::vector<Threat> detect(const httpRequestEvent& event);
 
-    std::vector<Threat> detect(const httpRequestEvent& event) {
-
-    }
 
 
 
 
 private:
 
-    bool containsPattern(
-        std::string_view text,
-        std::string_view pattern
-
-    ) const;
-
+    RabinKarp rabinKarp;
 
     struct Signature {
         std::string pattern;
