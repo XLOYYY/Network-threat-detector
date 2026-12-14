@@ -32,3 +32,40 @@ SignatureDetector::SignatureDetector() {
     });
 }
 
+
+
+std::vector<Threat> SignatureDetector::detect(
+    const httpRequestEvent& event) {
+
+    std::vector<Threat> detectedThreats;
+
+    
+    std::string_view uri = event.getUri();
+    std::string_view body = event.getBody();
+
+    
+    for (const auto& signature : signatures) {
+
+        bool foundInUri = rabinKarp.search(
+            uri, signature.pattern
+        );
+
+        bool foundInBody = rabinKarp.search(
+            body, signature.pattern
+        );
+
+        if (foundInUri || foundInBody) {
+
+            detectedThreats.emplace_back(
+                signature.type,
+                signature.description,
+                signature.level
+            );
+        }
+    }
+
+    return detectedThreats;
+}
+
+
+
