@@ -17,6 +17,7 @@ add_executable(ids_tests
     engine/src/detectors/SignatureDetector.cpp
     engine/src/core/DetectionEngine.cpp
     engine/src/network/IncidentSender.cpp
+    engine/src/algorithms/HashTable.cpp
 )
 
 # Header directories
@@ -39,6 +40,7 @@ add_executable(ids_integration
     engine/src/detectors/SignatureDetector.cpp
     engine/src/core/DetectionEngine.cpp
     engine/src/network/IncidentSender.cpp
+    engine/src/algorithms/HashTable.cpp
 )
 
 target_include_directories(ids_integration PRIVATE
@@ -63,3 +65,26 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
         -Wpedantic
     )
 endif()
+
+
+add_executable(ids_cli
+    engine/src/main.cpp
+    engine/src/algorithms/RabinKarp.cpp
+    engine/src/detectors/SignatureDetector.cpp
+    engine/src/core/DetectionEngine.cpp
+    engine/src/network/IncidentSender.cpp
+    engine/src/algorithms/HashTable.cpp
+)
+
+target_include_directories(ids_cli PRIVATE
+    engine/src/algorithms
+    engine/src/detectors
+    engine/src/models
+    engine/src/core
+    engine/src/network
+)
+
+target_link_libraries(ids_cli PRIVATE
+    CURL::libcurl
+    nlohmann_json::nlohmann_json
+)

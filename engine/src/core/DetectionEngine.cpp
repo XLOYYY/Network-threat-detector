@@ -14,6 +14,10 @@ std::optional<Incident> DetectionEngine::analyze(
         return std::nullopt;
     }
 
+
+    // Update IP statistics after detecting a threat.
+    ipStatistics.insertOrUpdateThreat(event.getAddr()); 
+
     // 3. Определяем общий уровень критичности
     std::string severity = "Low";
 
