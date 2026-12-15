@@ -12,6 +12,7 @@ add_executable(ids_tests
     engine/tests/main.cpp
     engine/src/algorithms/RabinKarp.cpp
     engine/src/detectors/SignatureDetector.cpp
+    engine/src/core/DetectionEngine.cpp
 )
 
 # Header directories
@@ -19,6 +20,7 @@ target_include_directories(ids_tests PRIVATE
     engine/src/algorithms
     engine/src/detectors
     engine/src/models
+    engine/src/core
 )
 
 # Compiler warnings

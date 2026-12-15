@@ -5,6 +5,7 @@ ids_tests: \
   CMakeFiles/ids_tests.dir/engine/tests/main.cpp.o \
   CMakeFiles/ids_tests.dir/engine/src/algorithms/RabinKarp.cpp.o \
   CMakeFiles/ids_tests.dir/engine/src/detectors/SignatureDetector.cpp.o \
+  CMakeFiles/ids_tests.dir/engine/src/core/DetectionEngine.cpp.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
@@ -45,6 +46,8 @@ CMakeFiles/ids_tests.dir/engine/tests/main.cpp.o:
 CMakeFiles/ids_tests.dir/engine/src/algorithms/RabinKarp.cpp.o:
 
 CMakeFiles/ids_tests.dir/engine/src/detectors/SignatureDetector.cpp.o:
+
+CMakeFiles/ids_tests.dir/engine/src/core/DetectionEngine.cpp.o:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so:
 

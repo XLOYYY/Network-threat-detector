@@ -165,16 +165,17 @@ CMakeFiles/ids_tests.dir/engine/tests/main.cpp.o: \
  /usr/include/c++/15/bits/basic_ios.tcc \
  /usr/include/c++/15/bits/ostream.tcc /usr/include/c++/15/istream \
  /usr/include/c++/15/bits/istream.tcc \
- /home/ursud/Projects/portfolio/Network-threat-detector/engine/src/detectors/SignatureDetector.h \
+ /home/ursud/Projects/portfolio/Network-threat-detector/engine/src/core/DetectionEngine.h \
  /usr/include/c++/15/vector /usr/include/c++/15/bits/stl_uninitialized.h \
  /usr/include/c++/15/bits/stl_vector.h \
  /usr/include/c++/15/bits/stl_bvector.h \
  /usr/include/c++/15/bits/vector.tcc \
- /home/ursud/Projects/portfolio/Network-threat-detector/engine/src/models/Threat.h \
- /usr/include/c++/15/utility /usr/include/c++/15/bits/stl_relops.h \
  /home/ursud/Projects/portfolio/Network-threat-detector/engine/src/models/httpEvent.h \
  /usr/include/c++/15/cstdint \
  /usr/lib/gcc/x86_64-linux-gnu/15/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+ /usr/include/c++/15/utility /usr/include/c++/15/bits/stl_relops.h \
+ /home/ursud/Projects/portfolio/Network-threat-detector/engine/src/models/Threat.h \
+ /home/ursud/Projects/portfolio/Network-threat-detector/engine/src/detectors/SignatureDetector.h \
  /home/ursud/Projects/portfolio/Network-threat-detector/engine/src/algorithms/RabinKarp.h

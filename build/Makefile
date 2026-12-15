@@ -153,6 +153,30 @@ engine/src/algorithms/RabinKarp.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ids_tests.dir/build.make CMakeFiles/ids_tests.dir/engine/src/algorithms/RabinKarp.cpp.s
 .PHONY : engine/src/algorithms/RabinKarp.cpp.s
 
+engine/src/core/DetectionEngine.o: engine/src/core/DetectionEngine.cpp.o
+.PHONY : engine/src/core/DetectionEngine.o
+
+# target to build an object file
+engine/src/core/DetectionEngine.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ids_tests.dir/build.make CMakeFiles/ids_tests.dir/engine/src/core/DetectionEngine.cpp.o
+.PHONY : engine/src/core/DetectionEngine.cpp.o
+
+engine/src/core/DetectionEngine.i: engine/src/core/DetectionEngine.cpp.i
+.PHONY : engine/src/core/DetectionEngine.i
+
+# target to preprocess a source file
+engine/src/core/DetectionEngine.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ids_tests.dir/build.make CMakeFiles/ids_tests.dir/engine/src/core/DetectionEngine.cpp.i
+.PHONY : engine/src/core/DetectionEngine.cpp.i
+
+engine/src/core/DetectionEngine.s: engine/src/core/DetectionEngine.cpp.s
+.PHONY : engine/src/core/DetectionEngine.s
+
+# target to generate assembly for a file
+engine/src/core/DetectionEngine.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ids_tests.dir/build.make CMakeFiles/ids_tests.dir/engine/src/core/DetectionEngine.cpp.s
+.PHONY : engine/src/core/DetectionEngine.cpp.s
+
 engine/src/detectors/SignatureDetector.o: engine/src/detectors/SignatureDetector.cpp.o
 .PHONY : engine/src/detectors/SignatureDetector.o
 
@@ -213,6 +237,9 @@ help:
 	@echo "... engine/src/algorithms/RabinKarp.o"
 	@echo "... engine/src/algorithms/RabinKarp.i"
 	@echo "... engine/src/algorithms/RabinKarp.s"
+	@echo "... engine/src/core/DetectionEngine.o"
+	@echo "... engine/src/core/DetectionEngine.i"
+	@echo "... engine/src/core/DetectionEngine.s"
 	@echo "... engine/src/detectors/SignatureDetector.o"
 	@echo "... engine/src/detectors/SignatureDetector.i"
 	@echo "... engine/src/detectors/SignatureDetector.s"

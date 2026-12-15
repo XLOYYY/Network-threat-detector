@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/ursud/Projects/portfolio/Network-threat-detector/engine/src/algorithms -I/home/ursud/Projects/portfolio/Network-threat-detector/engine/src/detectors -I/home/ursud/Projects/portfolio/Network-threat-detector/engine/src/models
+CXX_INCLUDES = -I/home/ursud/Projects/portfolio/Network-threat-detector/engine/src/algorithms -I/home/ursud/Projects/portfolio/Network-threat-detector/engine/src/detectors -I/home/ursud/Projects/portfolio/Network-threat-detector/engine/src/models -I/home/ursud/Projects/portfolio/Network-threat-detector/engine/src/core
 
 CXX_FLAGS = -std=c++20 -Wall -Wextra -Wpedantic
 

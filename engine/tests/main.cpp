@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 
-#include "SignatureDetector.h"
+#include "DetectionEngine.h"
 #include "httpEvent.h"
 
 // Creates a test HTTP request
@@ -28,10 +28,10 @@ httpRequestEvent makeRequest(
 bool runTest(
     const std::string& testName,
     const httpRequestEvent& event,
-    SignatureDetector& detector,
+    DetectionEngine& engine,
     size_t expectedThreats
 ) {
-    std::vector<Threat> threats = detector.detect(event);
+    std::vector<Threat> threats = engine.analyze(event);
 
     bool passed = threats.size() == expectedThreats;
 
@@ -59,7 +59,7 @@ bool runTest(
 
 int main() {
 
-    SignatureDetector detector;
+    DetectionEngine engine;
 
     int passedTests = 0;
     const int totalTests = 8;
@@ -73,7 +73,7 @@ int main() {
     if (runTest(
         "Normal HTTP request",
         makeRequest("/movies", ""),
-        detector,
+        engine,
         0
     )) passedTests++;
 
@@ -81,7 +81,7 @@ int main() {
     if (runTest(
         "SQL Injection in URI",
         makeRequest("/login?id=UNION SELECT password", ""),
-        detector,
+        engine,
         1
     )) passedTests++;
 
@@ -89,7 +89,7 @@ int main() {
     if (runTest(
         "SQL Injection in Body",
         makeRequest("/login", "username=admin OR 1=1"),
-        detector,
+        engine,
         1
     )) passedTests++;
 
@@ -97,7 +97,7 @@ int main() {
     if (runTest(
         "XSS script detection",
         makeRequest("/comment", "<script>alert(1)</script>"),
-        detector,
+        engine,
         1
     )) passedTests++;
 
@@ -105,7 +105,7 @@ int main() {
     if (runTest(
         "JavaScript URL detection",
         makeRequest("/profile", "url=javascript:alert(1)"),
-        detector,
+        engine,
         1
     )) passedTests++;
 
@@ -116,7 +116,7 @@ int main() {
             "/login?query=union select",
             "<script>alert(1)</script>"
         ),
-        detector,
+        engine,
         2
     )) passedTests++;
 
@@ -124,7 +124,7 @@ int main() {
     if (runTest(
         "Case-insensitive detection",
         makeRequest("/search?query=UNION SELECT", ""),
-        detector,
+        engine,
         1
     )) passedTests++;
 
@@ -132,7 +132,7 @@ int main() {
     if (runTest(
         "Empty URI and Body",
         makeRequest("", ""),
-        detector,
+        engine,
         0
     )) passedTests++;
 
