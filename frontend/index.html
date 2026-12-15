@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Threat Detector</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <div>
+                <strong>NETSENTRY</strong>
+                <small>NETWORK SECURITY</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <a class="nav-item active" href="#overview">◈ Dashboard</a>
+        <a class="nav-item" href="#analyzer">⌕ Traffic Analyzer</a>
+        <a class="nav-item" href="#incidents">▤ Incidents</a>
+
+        <div class="sidebar-bottom">
+            <div class="engine-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Detection Engine</strong>
+                    <small>Ready for analysis</small>
+                </div>
+            </div>
+            <small class="version">NETWORK THREAT DETECTOR · v1.0</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">SECURITY OPERATIONS CENTER</div>
+                <h1>Dashboard</h1>
+            </div>
+            <div class="top-right">
+                <span class="live-indicator">● SYSTEM ONLINE</span>
+                <span class="avatar">SOC</span>
+            </div>
+        </header>
+
+        <section id="overview">
+            <div class="section-heading">
+                <div>
+                    <h2>Security overview</h2>
+                    <p>Monitor and analyze incoming HTTP events.</p>
+                </div>
+                <button class="secondary-btn" onclick="loadIncidents()">↻ Refresh</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total incidents</span>
+                    <strong id="totalIncidents">—</strong>
+                    <small>Stored in database</small>
+                </div>
+                <div class="stat-card">
+                    <span>High severity</span>
+                    <strong id="highIncidents">—</strong>
+                    <small>High-level incidents</small>
+                </div>
+                <div class="stat-card">
+                    <span>Detection engine</span>
+                    <strong class="engine-ready">READY</strong>
+                    <small>C++ analysis engine</small>
+                </div>
+            </div>
+        </section>
+
+        <section id="analyzer" class="panel analyzer-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>HTTP Traffic Analyzer</h2>
+                    <p>Submit an HTTP event to the C++ detection engine.</p>
+                </div>
+                <span class="tag">RABIN–KARP ENGINE</span>
+            </div>
+
+            <div class="examples">
+                <span class="field-label">TEST SCENARIOS</span>
+                <div class="example-buttons">
+                    <button class="example-btn" onclick="loadExample('safe')">Normal request</button>
+                    <button class="example-btn" onclick="loadExample('sqli')">SQL Injection</button>
+                    <button class="example-btn" onclick="loadExample('xss')">XSS payload</button>
+                    <button class="example-btn" onclick="loadExample('custom')">Custom request</button>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <label>
+                    <span class="field-label">SOURCE IP</span>
+                    <input id="ip" value="192.168.1.100">
+                </label>
+                <label>
+                    <span class="field-label">HTTP METHOD</span>
+                    <select id="method">
+                        <option>GET</option>
+                        <option>POST</option>
+                        <option>PUT</option>
+                        <option>DELETE</option>
+                    </select>
+                </label>
+                <label class="full">
+                    <span class="field-label">REQUEST URI</span>
+                    <input id="uri" value="/films">
+                </label>
+                <label>
+                    <span class="field-label">HOST</span>
+                    <input id="host" value="localhost">
+                </label>
+                <label>
+                    <span class="field-label">USER AGENT</span>
+                    <input id="userAgent" value="IDS-Dashboard">
+                </label>
+                <label class="full">
+                    <span class="field-label">CONTENT TYPE</span>
+                    <input id="contentType" value="">
+                </label>
+                <label class="full">
+                    <span class="field-label">REQUEST BODY</span>
+                    <textarea id="body" rows="4" placeholder="Enter request body..."></textarea>
+                </label>
+            </div>
+
+            <div class="analyze-footer">
+                <span class="hint">Requests are analyzed locally by the C++ engine.</span>
+                <button class="primary-btn" id="analyzeBtn" onclick="analyzeRequest()">
+                    Run analysis →
+                </button>
+            </div>
+
+            <div id="result" class="result hidden"></div>
+        </section>
+
+        <section id="incidents" class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Recent incidents</h2>
+                    <p>Latest security events stored in PostgreSQL.</p>
+                </div>
+                <span class="tag">LAST 100</span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>SOURCE IP</th>
+                        <th>TIMESTAMP</th>
+                        <th>SEVERITY</th>
+                        <th>THREATS</th>
+                    </tr>
+                    </thead>
+                    <tbody id="incidentRows">
+                    <tr><td colspan="5" class="empty">Loading incidents...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>NETWORK THREAT DETECTOR <span>·</span> C++20 / FASTAPI / POSTGRESQL</footer>
+    </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
