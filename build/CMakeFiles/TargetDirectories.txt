@@ -1,3 +1,0 @@
-/home/ursud/Projects/portfolio/Network-threat-detector/build/CMakeFiles/ids_tests.dir
-/home/ursud/Projects/portfolio/Network-threat-detector/build/CMakeFiles/edit_cache.dir
-/home/ursud/Projects/portfolio/Network-threat-detector/build/CMakeFiles/rebuild_cache.dir
