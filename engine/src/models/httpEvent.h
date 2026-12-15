@@ -1,8 +1,8 @@
-#include <iostream>
+#pragma once
 #include <string>
 #include <string_view>
 #include <cstdint>
-#include <vector>
+#include <utility>
 
 
 class httpRequestEvent {
@@ -11,7 +11,7 @@ public:
 
     httpRequestEvent(std::string ip_addr, std::string http_method, std::string uri, std::string host,
                          std::string user_agent, std::string accept, std::string content_type,
-                         size_t content_length = 0, std::string body = {}, std::vector<u_int64_t> timestamp)
+                         size_t content_length = 0, std::string body = {}, uint64_t timestamp = 0)
 
                 :   ip_addr(std::move(ip_addr)),
                     http_method(std::move(http_method)),
@@ -22,36 +22,36 @@ public:
                     content_type(std::move(content_type)),
                     content_length(content_length),
                     body(std::move(body)),
-                    timestamp(std::move(timestamp))
+                    timestamp(timestamp)
                     {}
 
     ~httpRequestEvent() = default;
 
-    std::string getAddr() const {
+    const std::string& getAddr() const {
         return ip_addr;
     }
 
-    std::string getHttpMethod() const {
+    const std::string& getHttpMethod() const {
         return http_method;
     }
 
-    std::string getUri() const {
+    std::string_view getUri() const {
         return uri;
     }
     
-    std::string getHost() const {
+    const std::string& getHost() const {
         return host;
     }
 
-    std::string getUserAgent() const {
+    const std::string& getUserAgent() const {
         return user_agent;
     }
 
-    std::string getAccept() const {
+    const std::string& getAccept() const {
         return accept;
     }
 
-    std::string getContentType() const {
+    const std::string& getContentType() const {
         return content_type;
     }
 
@@ -59,15 +59,15 @@ public:
         return content_length;
     }
 
-    std::string getBody() const {
+    std::string_view getBody() const {
         return body;
     }
 
-    std::vector<u_int64_t> getTime() const {
+    uint64_t getTime() const {
         return timestamp;
     }
 
-    //Оптимизировать геттеры от копирования
+    
 
     private:
     
@@ -92,34 +92,38 @@ class httpResponseEvent {
 
     public:
 
-    httpResponseEvent(std::string status , std::string server, std::string content_type, std::string content_length, std::string body, std::vector<u_int64_t> timestamp)
-    :   status(std::move(status)), server(std::move(server)), content_type(std::move(content_type)), 
-        content_length(std::move(content_length)), body(std::move(body)), timestamp(std::move(timestamp))
+    httpResponseEvent(std::string status , std::string server, std::string content_type, size_t content_length, std::string body = {}, uint64_t timestamp = 0)
+    :   status(std::move(status)),
+        server(std::move(server)), 
+        content_type(std::move(content_type)), 
+        content_length(content_length), 
+        body(std::move(body)), 
+        timestamp(timestamp)
     {}
 
     ~httpResponseEvent() = default;
 
-    std::string getStatus() const {
+    const std::string& getStatus() const {
         return status;
     }
 
-    std::string getServer() const {
+    const std::string& getServer() const {
         return server;
     }
 
-    std::string getContentType() const {
+    const std::string& getContentType() const {
         return content_type;
     }
 
-    std::string getContentLength() const {
+    size_t getContentLength() const {
         return content_length;
     }
     
-    std::string getBody() const {
+    std::string_view getBody() const {
         return body;
     }
 
-    std::vector<u_int64_t> getTime() const {
+    uint64_t getTime() const {
         return timestamp;
     } 
 
@@ -128,7 +132,7 @@ class httpResponseEvent {
     std::string status;
     std::string server;
     std::string content_type;
-    std::string content_length;
+    size_t content_length;
     std::string body;
     uint64_t timestamp;
 
