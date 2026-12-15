@@ -1,22 +1,20 @@
+
 #pragma once
 
-#include <vector>
+#include <optional>
 
 #include "httpEvent.h"
-#include "Threat.h"
+#include "Incident.h"
 #include "SignatureDetector.h"
-
 
 class DetectionEngine {
 public:
 
     DetectionEngine();
 
-    std::vector<Threat> analyze( const httpRequestEvent& event);
+    std::optional<Incident> analyze(const httpRequestEvent& event);
 
 private:
 
     SignatureDetector signatureDetector;
-
-
 };

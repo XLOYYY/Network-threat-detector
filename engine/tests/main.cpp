@@ -6,9 +6,11 @@
 #include "httpEvent.h"
 
 // Creates a test HTTP request
+
 httpRequestEvent makeRequest(
     const std::string& uri,
-    const std::string& body
+    const std::string& body,
+    uint64_t timestamp = 1000
 ) {
     return httpRequestEvent(
         "192.168.1.100",
@@ -20,42 +22,83 @@ httpRequestEvent makeRequest(
         "application/x-www-form-urlencoded",
         body.size(),
         body,
-        0
+        timestamp
     );
 }
 
+
 // Executes one test and checks the result
+
+
 bool runTest(
     const std::string& testName,
     const httpRequestEvent& event,
     DetectionEngine& engine,
     size_t expectedThreats
 ) {
-    std::vector<Threat> threats = engine.analyze(event);
+    auto incident = engine.analyze(event);
 
-    bool passed = threats.size() == expectedThreats;
+    size_t actualThreats = 0;
+    bool passed = true;
+
+    if (incident.has_value()) {
+        actualThreats = incident->getThreats().size();
+
+        // Проверка IP и timestamp
+        passed = passed &&
+            incident->getIp() == event.getAddr();
+
+        passed = passed &&
+            incident->getTimestamp() == event.getTime();
+
+        // Проверка количества угроз
+        passed = passed &&
+            actualThreats == expectedThreats;
+
+        // Проверка severity
+        if (actualThreats > 0) {
+            std::string expectedSeverity = "Low";
+
+            for (const auto& threat : incident->getThreats()) {
+                if (threat.getLevel() == "High") {
+                    expectedSeverity = "High";
+                    break;
+                }
+
+                if (threat.getLevel() == "Medium") {
+                    expectedSeverity = "Medium";
+                }
+            }
+
+            passed = passed &&
+                incident->getSeverity() == expectedSeverity;
+        }
+    } else {
+        // Если инцидента нет, ожидаем отсутствие угроз
+        passed = expectedThreats == 0;
+    }
 
     std::cout << "\nTest: " << testName << "\n";
 
-    for (const auto& threat : threats) {
-        std::cout << "  Detected: "
-                  << threat.getType()
-                  << " | Level: "
-                  << threat.getLevel()
-                  << "\n";
-    }
-
     std::cout << "  Expected threats: " << expectedThreats << "\n";
-    std::cout << "  Actual threats:   " << threats.size() << "\n";
+    std::cout << "  Actual threats:   " << actualThreats << "\n";
 
-    if (passed) {
-        std::cout << "  Result: PASSED\n";
+    if (incident.has_value()) {
+        std::cout << "  IP: " << incident->getIp() << "\n";
+        std::cout << "  Timestamp: " << incident->getTimestamp() << "\n";
+        std::cout << "  Severity: " << incident->getSeverity() << "\n";
     } else {
-        std::cout << "  Result: FAILED\n";
+        std::cout << "  Incident: not created\n";
     }
+
+    std::cout << "  RESULT: "
+              << (passed ? "PASSED" : "FAILED")
+              << "\n";
 
     return passed;
 }
+
+
 
 int main() {
 
